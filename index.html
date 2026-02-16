@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você ❤️</title>
+
+<style>
+
+/* ===============================
+   RESET E BASE
+================================= */
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+  overflow:hidden;
+}
+
+/* ===============================
+   ANIMAÇÕES GERAIS
+================================= */
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.95);}
+  to{opacity:1; transform:scale(1);}
+}
+
+@keyframes blurOut{
+  from{filter:blur(0px); opacity:1;}
+  to{filter:blur(20px); opacity:0;}
+}
+
+@keyframes glowPulse{
+  0%,100%{box-shadow:0 0 20px rgba(255,105,180,0.4);}
+  50%{box-shadow:0 0 40px rgba(255,105,180,0.9);}
+}
+
+@keyframes blush{
+  0%{background:#222;}
+  50%{background:#ff6fa5;}
+  100%{background:#222;}
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh) scale(0.5); opacity:0.2;}
+  to{transform:translateY(-10vh) scale(1.2); opacity:0;}
+}
+
+/* ===============================
+   PRIMEIRA TELA (PEDIDO)
+================================= */
+
+#pedido{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  height:100%;
+  animation:fadeIn 1s ease;
+  position:relative;
+}
+
+.cardPedido{
+  width:340px;
+  padding:35px;
+  border-radius:40px;
+  background:rgba(255,255,255,0.07);
+  backdrop-filter: blur(30px);
+  text-align:center;
+  color:white;
+  position:relative;
+  animation:glowPulse 3s infinite;
+}
+
+.cardPedido img{
+  width:170px;
+  height:170px;
+  border-radius:30px;
+  object-fit:cover;
+  margin-bottom:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  transition:0.4s;
+}
+
+.cardPedido img:hover{
+  transform:scale(1.07);
+}
+
+.cardPedido h1{
+  font-size:22px;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+  transition:0.3s;
+}
+
+#sim{
+  background:white;
+  color:black;
+}
+
+#sim:hover{
+  transform:scale(1.1);
+}
+
+#nao{
+  background:#222;
+  color:white;
+  position:absolute;
+  transition:0.2s;
+}
+
+/* ===============================
+   INTERROGAÇÕES FLUTUANDO
+================================= */
+
+.question{
+  position:absolute;
+  color:#ff9ecf;
+  font-size:22px;
+  opacity:0.3;
+  animation:floatUp 6s linear infinite;
+  pointer-events:none;
+}
+
+/* ===============================
+   SEGUNDA TELA (CARTÃO FINAL)
+================================= */
+
+#final{
+  display:none;
+  width:100%;
+  height:100%;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ff416c,#ff4b2b);
+}
+
+.card{
+  width:340px;
+  padding:30px;
+  border-radius:40px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter: blur(25px);
+  text-align:center;
+  color:white;
+  box-shadow:0 30px 60px rgba(0,0,0,0.4);
+  animation:fadeIn 1.2s ease;
+}
+
+.card img{
+  width:170px;
+  height:170px;
+  border-radius:30px;
+  object-fit:cover;
+  margin-bottom:15px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+.card button{
+  background:white;
+  color:#ff2e63;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.card button:hover{
+  transform:scale(1.07);
+}
+
+/* ===============================
+   CORAÇÕES
+================================= */
+
+.heart{
+  position:absolute;
+  color:white;
+  animation:floatUp 6s linear infinite;
+  font-size:18px;
+  opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PRIMEIRA TELA -->
+<div id="pedido">
+  <div class="cardPedido" id="area">
+    <img src="foto2.jpg">
+    <h1>Você namoraria comigo? ❤️</h1>
+    <button id="sim" onclick="aceitou()">Sim 💖</button>
+    <button id="nao">Não 😳</button>
+  </div>
+</div>
+
+<!-- SEGUNDA TELA -->
+<div id="final">
+  <div class="card">
+    <img src="foto.jpg">
+    <h1>Feliz Dia dos Namorados ❤️</h1>
+    <p>
+      Desde que você entrou na minha vida,
+      tudo ficou mais leve, mais bonito
+      e mais verdadeiro.
+    </p>
+    <button onclick="iniciar()">Tocar Nossa Música 🎶</button>
+  </div>
+</div>
+
+<audio id="musica" src="amor.mp3"></audio>
+
+<script>
+
+/* ===============================
+   BOTÃO NÃO COM BLUSH
+================================= */
+
+const nao = document.getElementById("nao");
+const area = document.getElementById("area");
+
+function mover(){
+  const largura = area.offsetWidth - 100;
+  const altura = area.offsetHeight - 50;
+
+  const x = Math.random() * largura;
+  const y = Math.random() * altura;
+
+  nao.style.left = x + "px";
+  nao.style.top = y + "px";
+
+  nao.style.animation="blush 0.4s";
+  setTimeout(()=>nao.style.animation="none",400);
+}
+
+nao.addEventListener("mouseover", mover);
+nao.addEventListener("click", mover);
+
+/* ===============================
+   INTERROGAÇÕES SUBINDO
+================================= */
+
+setInterval(()=>{
+  const q=document.createElement("div");
+  q.className="question";
+  q.innerHTML="?";
+  q.style.left=Math.random()*100+"vw";
+  document.body.appendChild(q);
+  setTimeout(()=>q.remove(),6000);
+},800);
+
+/* ===============================
+   TRANSIÇÃO COM BLUR
+================================= */
+
+function aceitou(){
+  const pedido=document.getElementById("pedido");
+  pedido.style.animation="blurOut 1s forwards";
+
+  setTimeout(()=>{
+    pedido.style.display="none";
+    document.getElementById("final").style.display="flex";
+  },900);
+}
+
+/* ===============================
+   MÚSICA E CORAÇÕES
+================================= */
+
+function iniciar(){
+  document.getElementById("musica").play();
+}
+
+setInterval(()=>{
+  if(document.getElementById("final").style.display==="flex"){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.innerHTML="❤";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }
+},700);
+
+</script>
+
+</body>
+</html>
